@@ -1,0 +1,103 @@
+---
+title: "Exploratory and Regression Analysis of Vehicle Performance"
+author: "Dave Oduong"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  html_document:
+    toc: false
+    theme: flatly
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+library(dplyr)
+
+# Re-use the cleaned data from Task 1
+source("scripts/01_import_clean.R")
+
+# Fit the models so numbers in the text come from real output
+simple_model <- lm(MilesPerGallon ~ Weight_1000lbs, data = mtcars_clean)
+multi_model  <- lm(MilesPerGallon ~ Weight_1000lbs + HorsePower + factor(CylinderCount),
+                   data = mtcars_clean)
+s1 <- summary(simple_model)
+s2 <- summary(multi_model)
+
+r_p <- cor(mtcars_clean$MilesPerGallon, mtcars_clean$Weight_1000lbs, method = "pearson")
+r_s <- cor(mtcars_clean$MilesPerGallon, mtcars_clean$Weight_1000lbs, method = "spearman")
+```
+
+## 1. Objectives
+
+This report cleans and describes the `mtcars` vehicle dataset, explores relationships
+between variables, and fits simple and multiple linear regression models to explain
+fuel economy (miles per gallon).
+
+## 2. Methods
+
+- **Data:** `mtcars` (`r nrow(mtcars_clean)` cars, `r ncol(mtcars_clean)` variables, `r sum(is.na(mtcars_clean))` missing values). Columns were renamed for clarity using `dplyr`.
+- **Descriptive statistics:** mean, median, SD, variance and IQR.
+- **Visualisation:** `ggplot2` histogram, boxplot, scatterplot and correlation heatmap.
+- **Correlation:** Pearson and Spearman coefficients.
+- **Regression:** ordinary least squares (`lm()`), checked with residual diagnostics.
+
+## 3. Key results
+
+### 3.1 Descriptive statistics
+
+```{r stats}
+stats_table <- read.csv("results/descriptive_stats.csv")
+knitr::kable(stats_table, caption = "Central tendency and spread")
+```
+
+Fuel economy averages `r round(mean(mtcars_clean$MilesPerGallon), 2)` mpg
+(SD `r round(sd(mtcars_clean$MilesPerGallon), 2)`). Horsepower varies widely, while
+vehicle weight is more tightly clustered.
+
+### 3.2 Visualisation
+
+```{r plots, out.width="48%", fig.show="hold"}
+knitr::include_graphics(c("figures/boxplot_cylinders.png",
+                          "figures/scatter_weight_mpg.png"))
+```
+
+Median fuel economy falls as cylinder count rises, and heavier cars tend to have lower MPG.
+
+### 3.3 Correlation
+
+MPG and weight have a strong negative correlation (Pearson r = `r round(r_p, 3)`,
+Spearman rho = `r round(r_s, 3)`). Weight, horsepower and displacement are also strongly
+related to each other.
+
+```{r heatmap, out.width="55%", fig.align="center"}
+knitr::include_graphics("figures/correlation_heatmap.png")
+```
+
+### 3.4 Regression
+
+- **Simple model:** each extra 1,000 lbs changes expected MPG by
+  `r round(coef(simple_model)[2], 2)` (R² = `r round(s1$r.squared, 3)`,
+  adjusted R² = `r round(s1$adj.r.squared, 3)`).
+- **Multiple model:** R² = `r round(s2$r.squared, 3)`, adjusted R² = `r round(s2$adj.r.squared, 3)`.
+  Each coefficient is the effect of that predictor holding the others constant.
+
+```{r coefs}
+knitr::kable(round(s2$coefficients, 4), caption = "Multiple regression coefficients")
+```
+
+```{r diag, out.width="50%", fig.align="center"}
+knitr::include_graphics("figures/regression_diagnostics.png")
+```
+**Diagnostics:** The residuals vs fitted plot shows a mild curve in the trend line,
+so the straight-line fit is not perfect. The Q-Q plot follows the line closely except
+in the upper tail, where Toyota Corolla, Fiat 128 and Chrysler Imperial have larger
+positive residuals, meaning the model underestimates their MPG. With only 32 cars
+these departures are modest, but the results should be interpreted with caution.
+
+## 4. Ethical statement on data handling
+
+The `mtcars` dataset is a public benchmark and contains no personal information.
+Good practice still applies: the data source is documented, all analyses performed are
+reported (no selective reporting or p-hacking), model assumptions and limitations are
+stated, and any personal or sensitive data would be protected and anonymised.
+With only 32 observations, results should be treated as exploratory, and correlation
+does not imply causation.
