@@ -1,6 +1,7 @@
 # Task 5: Regression Analysis
 library(ggplot2)
 library(patchwork)
+library(ggrepel)
 
 # Re-use the cleaned data from Task 1
 source("scripts/01_import_clean.R")
@@ -44,31 +45,36 @@ p_resid <- ggplot(diag_df, aes(x = Fitted, y = Residual)) +
   geom_point(aes(color = Unusual), size = 2.8) +
   geom_smooth(method = "loess", formula = y ~ x, se = FALSE,
               color = "#c53030", linewidth = 0.8) +
-  geom_text(data = subset(diag_df, Unusual), aes(label = Car),
-            hjust = 1.1, vjust = -0.5, size = 3) +
+  geom_text_repel(data = subset(diag_df, Unusual), aes(label = Car),
+                  size = 3.2, box.padding = 0.6, min.segment.length = 0) +
   scale_color_manual(values = c("FALSE" = "#2b6cb0", "TRUE" = "#c53030"), guide = "none") +
+  scale_x_continuous(expand = expansion(mult = 0.12)) +
+  scale_y_continuous(expand = expansion(mult = 0.12)) +
   labs(title = "Residuals vs Fitted",
        subtitle = "Random scatter around 0 supports linearity",
        x = "Fitted values (predicted MPG)", y = "Residuals") +
-  theme_minimal()
+  theme_minimal(base_size = 12)
 
 # Normal Q-Q: checks that residuals are roughly normal
 p_qq <- ggplot(diag_df, aes(x = Theoretical, y = StdResid)) +
   geom_abline(intercept = 0, slope = 1, linetype = "dashed", color = "grey40") +
   geom_point(aes(color = Unusual), size = 2.8) +
-  geom_text(data = subset(diag_df, Unusual), aes(label = Car),
-            hjust = 1.1, vjust = -0.5, size = 3) +
+  geom_text_repel(data = subset(diag_df, Unusual), aes(label = Car),
+                  size = 3.2, box.padding = 0.6, min.segment.length = 0) +
   scale_color_manual(values = c("FALSE" = "#2b6cb0", "TRUE" = "#c53030"), guide = "none") +
+  scale_x_continuous(expand = expansion(mult = 0.12)) +
+  scale_y_continuous(expand = expansion(mult = 0.12)) +
   labs(title = "Normal Q-Q Plot",
        subtitle = "Points close to the line support normal residuals",
        x = "Theoretical quantiles", y = "Standardised residuals") +
-  theme_minimal()
+  theme_minimal(base_size = 12)
 
 # Stack the two plots (/ puts one above the other)
 p_diag <- p_resid / p_qq +
   plot_annotation(
     title   = "Diagnostics for the multiple regression model",
-    caption = "Red points: cars with |standardised residual| > 2"
+    caption = "Red points: cars with |standardised residual| > 2",
+    theme   = theme(plot.margin = margin(10, 15, 10, 15))
   )
 
 print(p_diag)
@@ -82,4 +88,3 @@ capture.output(
   print(summary(multi_model)),
   file = "results/regression_summaries.txt"
 )
-
