@@ -1,0 +1,5 @@
+"","MilesPerGallon","HorsePower","Weight_1000lbs","disp"
+"MilesPerGallon",1,-0.895,-0.886,-0.909
+"HorsePower",-0.895,1,0.775,0.851
+"Weight_1000lbs",-0.886,0.775,1,0.898
+"disp",-0.909,0.851,0.898,1
