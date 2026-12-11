@@ -13,7 +13,7 @@ Author: Your Name
 | 2 | Descriptive statistics | Done |
 | 3 | Data visualisation | Done |
 | 4 | Correlation analysis | Done |
-| 5 | Regression analysis | To do |
+| 5 | Regression analysis | Done |
 | 6 | Report (R Markdown) | To do |
 
 ## Task 1: Data import and cleaning
@@ -98,3 +98,26 @@ and engine displacement: heavier, more powerful cars with bigger engines get few
 per gallon. Weight and displacement are strongly positively correlated, so these predictors
 carry overlapping information. Spearman and Pearson agree closely, so the relationships are
 strong and consistently monotonic. Correlation does not prove causation.
+
+## Task 5: Regression analysis
+
+**Script:** `scripts/05_regression.R`  
+**Output:** `figures/regression_diagnostics.png`, `results/regression_summaries.txt`
+
+Two models predicting `MilesPerGallon`:
+
+| Model | Formula | R² | Adjusted R² |
+|-------|---------|----|-------------|
+| Simple | `MilesPerGallon ~ Weight_1000lbs` | ___ | ___ |
+| Multiple | `MilesPerGallon ~ Weight_1000lbs + HorsePower + factor(CylinderCount)` | ___ | ___ |
+
+![Regression diagnostics](figures/regression_diagnostics.png)
+
+**Interpretation:**
+- In the simple model, each extra 1,000 lbs is associated with an average drop of ___ mpg (p ___).
+- The multiple model explains more variance (adjusted R² rose from ___ to ___).
+  Each coefficient is the effect of that predictor holding the others constant.
+  Predictors that were significant on their own may lose significance once
+  the others are included, because weight, horsepower and cylinders are correlated.
+- Diagnostics: (describe what YOUR plots show: is the residual spread even? do the
+  Q-Q points follow the line? are any points unusual?)
