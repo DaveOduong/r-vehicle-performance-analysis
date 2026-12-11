@@ -11,8 +11,8 @@ Author: Your Name
 |------|-------------|--------|
 | 1 | Data import and cleaning | Done |
 | 2 | Descriptive statistics | Done |
-| 3 | Data visualisation | To do |
-| 4 | Correlation analysis | To do |
+| 3 | Data visualisation | Done |
+| 4 | Correlation analysis | Done |
 | 5 | Regression analysis | To do |
 | 6 | Report (R Markdown) | To do |
 
@@ -82,3 +82,19 @@ Three `ggplot2` charts, each with a title, axis labels and a clean theme:
 ![Histogram](figures/histogram_mpg.png)
 ![Boxplot](figures/boxplot_cylinders.png)
 ![Scatterplot](figures/scatter_weight_mpg.png)
+
+## Task 4: Correlation analysis
+
+**Script:** `scripts/04_correlation.R`  
+**Output:** `figures/correlation_heatmap.png`, `results/pearson_matrix.csv`, `results/spearman_matrix.csv`
+
+Computed Pearson and Spearman correlations for `MilesPerGallon`, `HorsePower`,
+`Weight_1000lbs` and `disp`, tested MPG vs weight with `cor.test()`, and drew a heatmap.
+
+![Correlation heatmap](figures/correlation_heatmap.png)
+
+**Interpretation:** Fuel economy has strong negative correlations with weight, horsepower
+and engine displacement: heavier, more powerful cars with bigger engines get fewer miles
+per gallon. Weight and displacement are strongly positively correlated, so these predictors
+carry overlapping information. Spearman and Pearson agree closely, so the relationships are
+strong and consistently monotonic. Correlation does not prove causation.
