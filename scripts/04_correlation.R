@@ -42,3 +42,4 @@ print(p_corr)
 ggsave("figures/correlation_heatmap.png", p_corr, width = 7, height = 5, dpi = 300)
 write.csv(round(pearson_mat, 3),  "results/pearson_matrix.csv")
 write.csv(round(spearman_mat, 3), "results/spearman_matrix.csv")
+

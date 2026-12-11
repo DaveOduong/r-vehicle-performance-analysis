@@ -52,3 +52,4 @@ print(p_scatter)
 ggsave("figures/histogram_mpg.png",      p_hist,    width = 7, height = 5, dpi = 300)
 ggsave("figures/boxplot_cylinders.png",  p_box,     width = 7, height = 5, dpi = 300)
 ggsave("figures/scatter_weight_mpg.png", p_scatter, width = 7, height = 5, dpi = 300)
+
