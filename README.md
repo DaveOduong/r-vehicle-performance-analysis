@@ -65,3 +65,20 @@ Computed the mean, median, standard deviation, variance and IQR for
 median, which suggests a mild right skew. Horsepower varies widely (SD about 69 hp),
 so the fleet mixes ordinary and high-power cars. Weight is fairly tightly clustered
 around 3.2 thousand lbs.
+
+## Task 3: Data visualisation
+
+**Script:** `scripts/03_visualisation.R`  
+**Output:** `figures/`
+
+Three `ggplot2` charts, each with a title, axis labels and a clean theme:
+
+| Plot | What it shows |
+|------|---------------|
+| Histogram of MPG | Most cars fall between about 15 and 22 mpg, with a few efficient cars above 30 mpg |
+| Boxplot of MPG by cylinders | Median fuel economy falls as cylinders rise from 4 to 6 to 8 |
+| Scatterplot of weight vs MPG | Heavier cars tend to have lower MPG (negative linear trend) |
+
+![Histogram](figures/histogram_mpg.png)
+![Boxplot](figures/boxplot_cylinders.png)
+![Scatterplot](figures/scatter_weight_mpg.png)
