@@ -1,0 +1,45 @@
+SIMPLE MODEL
+
+Call:
+lm(formula = MilesPerGallon ~ Weight_1000lbs, data = mtcars_clean)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-4.5432 -2.3647 -0.1252  1.4096  6.8727 
+
+Coefficients:
+               Estimate Std. Error t value Pr(>|t|)    
+(Intercept)     37.2851     1.8776  19.858  < 2e-16 ***
+Weight_1000lbs  -5.3445     0.5591  -9.559 1.29e-10 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 3.046 on 30 degrees of freedom
+Multiple R-squared:  0.7528,	Adjusted R-squared:  0.7446 
+F-statistic: 91.38 on 1 and 30 DF,  p-value: 1.294e-10
+
+
+MULTIPLE MODEL
+
+Call:
+lm(formula = MilesPerGallon ~ Weight_1000lbs + HorsePower + factor(CylinderCount), 
+    data = mtcars_clean)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-4.2612 -1.0320 -0.3210  0.9281  5.3947 
+
+Coefficients:
+                       Estimate Std. Error t value Pr(>|t|)    
+(Intercept)            35.84600    2.04102  17.563 2.67e-16 ***
+Weight_1000lbs         -3.18140    0.71960  -4.421 0.000144 ***
+HorsePower             -0.02312    0.01195  -1.934 0.063613 .  
+factor(CylinderCount)6 -3.35902    1.40167  -2.396 0.023747 *  
+factor(CylinderCount)8 -3.18588    2.17048  -1.468 0.153705    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 2.44 on 27 degrees of freedom
+Multiple R-squared:  0.8572,	Adjusted R-squared:  0.8361 
+F-statistic: 40.53 on 4 and 27 DF,  p-value: 4.869e-11
+
