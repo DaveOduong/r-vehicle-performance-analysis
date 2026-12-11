@@ -108,16 +108,20 @@ Two models predicting `MilesPerGallon`:
 
 | Model | Formula | R² | Adjusted R² |
 |-------|---------|----|-------------|
-| Simple | `MilesPerGallon ~ Weight_1000lbs` | ___ | ___ |
-| Multiple | `MilesPerGallon ~ Weight_1000lbs + HorsePower + factor(CylinderCount)` | ___ | ___ |
+| Simple | `MilesPerGallon ~ Weight_1000lbs` | YOUR NUMBER | YOUR NUMBER |
+| Multiple | `MilesPerGallon ~ Weight_1000lbs + HorsePower + factor(CylinderCount)` | YOUR NUMBER | YOUR NUMBER |
 
 ![Regression diagnostics](figures/regression_diagnostics.png)
 
 **Interpretation:**
-- In the simple model, each extra 1,000 lbs is associated with an average drop of ___ mpg (p ___).
-- The multiple model explains more variance (adjusted R² rose from ___ to ___).
+- In the simple model, each extra 1,000 lbs of weight is associated with an average
+  change of YOUR SLOPE mpg (p < 0.001).
+- The multiple model explains more variance (adjusted R² rose from YOUR NUMBER to YOUR NUMBER).
   Each coefficient is the effect of that predictor holding the others constant.
-  Predictors that were significant on their own may lose significance once
-  the others are included, because weight, horsepower and cylinders are correlated.
-- Diagnostics: (describe what YOUR plots show: is the residual spread even? do the
-  Q-Q points follow the line? are any points unusual?)
+  Because weight, horsepower and cylinders are correlated (see Task 4), some predictors
+  that are strong on their own can lose significance once the others are included.
+- Diagnostics: the residuals vs fitted plot shows a mild curve in the trend line,
+  suggesting the straight-line fit is not perfect. The Q-Q plot follows the line closely
+  except in the upper tail, where Toyota Corolla, Fiat 128 and Chrysler Imperial have
+  larger positive residuals (the model underestimates their MPG). With only 32
+  observations these departures are modest, so results should be interpreted with caution.
